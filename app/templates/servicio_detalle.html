@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>{{ servicio.nombre }}</h2>
+        <p class="lead">{{ servicio.descripcion }}</p>
+        <h3 class="text-success">Bs{{ servicio.precio | round(2) }} </h3>
+        
+        <a href="{{ url_for('reservas.reservar', id=servicio.id) }}" class="btn btn-warning btn-lg mb-4">Reservar Este Servicio</a>
+
+        <hr>
+
+        <h4 class="mb-3">Comentarios ({{ servicio.comentarios | length }})</h4>
+
+        {% if current_user.is_authenticated %}
+            <div class="card mb-4">
+                <div class="card-header">Deja tu Calificación</div>
+                <div class="card-body">
+                    <form action="{{ url_for('servicios.agregar_comentario', servicio_id=servicio.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label for="calificacion" class="form-label">Calificación (1-5)</label>
+                            <select class="form-control" name="calificacion" required>
+                                <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                                <option value="4">⭐⭐⭐⭐ Bueno</option>
+                                <option value="3">⭐⭐⭐ Regular</option>
+                                <option value="2">⭐⭐ Malo</option>
+                                <option value="1">⭐ Pésimo</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="texto" class="form-label">Tu Comentario</label>
+                            <textarea class="form-control" name="texto" rows="3" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar Comentario</button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+
+        {% for c in servicio.comentarios %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h6 class="card-title">{{ c.usuario.nombre }} 
+                        <small class="text-muted ms-3">{{ c.fecha_creacion.strftime('%d/%m/%Y') }}</small>
+                    </h6>
+                    <p class="text-warning">
+                        {% for i in range(c.calificacion) %}⭐{% endfor %}
+                    </p>
+                    <p class="card-text">{{ c.texto }}</p>
+                </div>
+            </div>
+        {% else %}
+            <p>Sé el primero en comentar este servicio.</p>
+        {% endfor %}
+
+    </div>
+    <div class="col-md-4">
+        </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="text-primary">Panel de Administración</h2>
+        <p class="lead">Bienvenido, {{ current_user.nombre }}.</p>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-info">
+            <div class="card-body">
+                <h5 class="card-title">Servicios Registrados</h5>
+                <p class="card-text fs-1">{{ total_servicios }}</p>
+                <a href="{{ url_for('admin.crud_servicios') }}" class="btn btn-outline-light">Gestionar Servicios</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <h5 class="card-title">Reportes de Ventas</h5>
+                <p class="card-text fs-1"><i class="fas fa-file-pdf"></i></p>
+                <a href="{{ url_for('admin.reporte_ventas_html') }}" class="btn btn-outline-light">Generar Reporte</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-3">
+        <div class="card text-white bg-secondary">
+            <div class="card-body">
+                <h5 class="card-title">Total de Usuarios</h5>
+                <p class="card-text fs-1">{{ total_usuarios }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

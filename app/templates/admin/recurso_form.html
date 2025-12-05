@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>{% if recurso %}Editar Recurso: {{ recurso.nombre }}{% else %}Registrar Nuevo Recurso{% endif %}</h2>
+
+        <form method="POST" class="mt-4">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre / Identificador</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" value="{{ recurso.nombre if recurso else '' }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="tipo" class="form-label">Tipo de Recurso</label>
+                <select class="form-control" id="tipo" name="tipo" required>
+                    {% set current_type = recurso.tipo if recurso else '' %}
+                    <option value="Vehiculo" {% if current_type == 'Vehiculo' %}selected{% endif %}>Vehículo</option>
+                    <option value="Guia" {% if current_type == 'Guia' %}selected{% endif %}>Guía</option>
+                    <option value="Hospedaje" {% if current_type == 'Hospedaje' %}selected{% endif %}>Hospedaje</option>
+                    <option value="Otro" {% if current_type == 'Otro' %}selected{% endif %}>Otro</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="proveedor_id" class="form-label">Proveedor Asignado</label>
+                <select class="form-control" id="proveedor_id" name="proveedor_id" required>
+                    <option value="" disabled {% if not recurso or not recurso.proveedor_id %}selected{% endif %}>Selecciona un Proveedor</option>
+                    {% for p in proveedores %}
+                        <option value="{{ p.id }}" 
+                            {% if recurso and recurso.proveedor_id == p.id %}selected{% endif %}>
+                            {{ p.nombre }} ({{ p.tipo_servicio }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label for="estado" class="form-label">Estado</label>
+                <select class="form-control" id="estado" name="estado" required>
+                    {% set current_estado = recurso.estado if recurso else 'Disponible' %}
+                    <option value="Disponible" {% if current_estado == 'Disponible' %}selected{% endif %}>Disponible</option>
+                    <option value="Ocupado" {% if current_estado == 'Ocupado' %}selected{% endif %}>Ocupado</option>
+                    <option value="Mantenimiento" {% if current_estado == 'Mantenimiento' %}selected{% endif %}>Mantenimiento</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Guardar Recurso</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>{% if proveedor %}Editar Proveedor: {{ proveedor.nombre }}{% else %}Registrar Nuevo Proveedor{% endif %}</h2>
+
+        <form method="POST" class="mt-4">
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre del Proveedor / Empresa</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" value="{{ proveedor.nombre if proveedor else '' }}" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="contacto" class="form-label">Contacto (Teléfono / Email)</label>
+                <input type="text" class="form-control" id="contacto" name="contacto" value="{{ proveedor.contacto if proveedor else '' }}">
+            </div>
+            
+            <div class="mb-3">
+                <label for="tipo_servicio" class="form-label">Tipo de Servicio</label>
+                <select class="form-control" id="tipo_servicio" name="tipo_servicio" required>
+                    {% set current_type = proveedor.tipo_servicio if proveedor else '' %}
+                    <option value="Hospedaje" {% if current_type == 'Hospedaje' %}selected{% endif %}>Hospedaje</option>
+                    <option value="Transporte" {% if current_type == 'Transporte' %}selected{% endif %}>Transporte</option>
+                    <option value="Guía" {% if current_type == 'Guía' %}selected{% endif %}>Guía</option>
+                    <option value="Otro" {% if current_type == 'Otro' %}selected{% endif %}>Otro</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn btn-success w-100">Guardar Proveedor</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

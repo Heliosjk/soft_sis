@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2 class="text-primary mb-4">Vista Previa del Reporte de Ventas</h2>
+    
+    <a href="{{ url_for('admin.reporte_ventas_pdf') }}" class="btn btn-danger mb-4">
+        Descargar Reporte en PDF
+    </a>
+
+    {% include 'admin/reporte_ventas_base.html' %}
+    
+{% endblock %}

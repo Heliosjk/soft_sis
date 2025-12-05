@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-white">
+                <h3 class="mb-0">Procesar Pago</h3>
+            </div>
+            <div class="card-body">
+                <h4>Reserva #{{ reserva.id }}</h4>
+                <p><strong>Servicio:</strong> {{ reserva.servicio.nombre }}</p>
+                <p><strong>Descripción:</strong> {{ reserva.servicio.descripcion }}</p>
+                
+                <h2 class="text-danger my-4">Monto Total: ${{ reserva.monto_total | round(2) }} USD</h2>
+                
+                <p class="text-muted">Simulación de pasarela de pago (Stripe, PayPal, Tigo Money, etc.)</p>
+                
+                <form action="{{ url_for('payments.confirmar_pago', reserva_id=reserva.id) }}" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Método de Pago</label>
+                        <select class="form-control" required>
+                            <option>Tarjeta de Crédito/Débito</option>
+                            <option>Transferencia Bancaria</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 btn-lg">Pagar y Confirmar Reserva</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

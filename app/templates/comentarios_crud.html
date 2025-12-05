@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-danger">Gestión de Comentarios</h2>
+</div>
+
+{% if comentarios %}
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Servicio</th>
+            <th>Usuario</th>
+            <th>Calificación</th>
+            <th>Comentario</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in comentarios %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.servicio.nombre }}</td>
+            <td>{{ c.usuario.nombre }}</td>
+            <td>
+                {% for i in range(c.calificacion) %}⭐{% endfor %}
+            </td>
+            <td>{{ c.texto | truncate(80, True) }}</td>
+            <td>
+                <form action="{{ url_for('admin.eliminar_comentario', id=c.id) }}" method="POST" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar este comentario? Esta acción es irreversible.')">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">No hay comentarios para gestionar.</div>
+{% endif %}
+{% endblock %}

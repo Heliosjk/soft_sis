@@ -1,0 +1,26 @@
+# Archivos de entorno virtual
+venv/
+env/
+__pycache__/
+reportes/
+
+# Archivos de Python generados
+*.pyc
+*.pyo
+*.pyd
+.Python
+.ipynb_checkpoints
+
+# Archivos de la base de datos local
+*.sqlite
+instance/
+
+# Variables de entorno y claves sensibles
+.env
+.flaskenv
+
+# Archivos de editor/IDE (ej: VS Code, PyCharm)
+.idea/
+.vscode/
+*.swp
+*~

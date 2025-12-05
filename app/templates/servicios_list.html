@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Nuestros Tours Disponibles</h2>
+<div class="row">
+    {% for s in servicios %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ s.nombre }}</h5>
+                <p class="card-text">{{ s.descripcion }}</p>
+                <h6 class="text-success">BS{{ s.precio }}</h6>
+                <a href="{{ url_for('servicios.ver_servicio', id=s.id) }}" class="btn btn-primary">Ver Detalles / Reservar</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
